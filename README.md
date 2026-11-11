@@ -33,10 +33,13 @@ npm run docs:sync   # pull the latest docs from github.com/vitodeploy/vito into 
 
 Pages are written as flat files (`/docs/foo.html` is served at `/docs/foo`), and `_headers` sets the content type for the `/plain` files. This matches Cloudflare Pages. Any other static host works if it serves `foo.html` for `/foo` and uses `404.html` for unknown paths.
 
-## Deploying (Cloudflare Pages)
+## Deploying (Cloudflare)
+
+Works as either a Worker with static assets (`wrangler.jsonc`) or a Pages project:
 
 - Build command: `npm run docs:sync && npm run build` (pulls fresh docs on every deploy)
-- Output directory: `dist`
+- Worker deploy command: `npx wrangler deploy` / Pages output directory: `dist`
 - Env: `SITE_URL=https://vitodeploy.com`
+- The Worker name in the dashboard must match `name` in `wrangler.jsonc` (`vito-website-new`).
 
 To redeploy when the docs change, create a deploy hook in Cloudflare Pages and have the vito repo's CI `POST` to it.

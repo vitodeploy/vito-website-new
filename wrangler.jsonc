@@ -1,0 +1,14 @@
+{
+    // Deploys dist/ as a static-assets Worker (Cloudflare "Workers Builds").
+    // Build command: npm run docs:sync && npm run build
+    // Deploy command: npx wrangler deploy
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "vito-website-new",
+    "compatibility_date": "2026-11-01",
+    "assets": {
+        "directory": "./dist",
+        // /docs/foo is served from docs/foo.html, without trailing-slash redirects.
+        "html_handling": "drop-trailing-slash",
+        "not_found_handling": "404-page"
+    }
+}
