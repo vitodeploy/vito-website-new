@@ -1,0 +1,8 @@
+/node_modules
+/dist
+/.ssr
+/content/docs-*.tmp
+/content/docs-*.old
+.DS_Store
+.env
+/.wrangler
