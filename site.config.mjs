@@ -15,9 +15,9 @@ export default {
 
         // The documented major versions, newest first. Each maps to
         // content/docs/<version>. The default version is served without a
-        // version prefix (/docs/...), the others with one (/docs/4.x/...).
+        // version prefix (/docs/...), the others with one (/docs/3.x/...).
         versions: ['4.x', '3.x', '2.x', '1.x'],
-        defaultVersion: process.env.DOCS_DEFAULT_VERSION ?? '3.x',
+        defaultVersion: process.env.DOCS_DEFAULT_VERSION ?? '4.x',
 
         // Optional display labels per version (falls back to "v{version}").
         versionLabels: {},
