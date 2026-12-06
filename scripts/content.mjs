@@ -252,6 +252,23 @@ export function docsAvailable() {
     return versions.some((v) => isDir(versionRoot(v)));
 }
 
+const IMAGE_FILE = /\.(?:webp|png|jpg)$/i;
+
+/** Image files under a version's images/ directory, with their served path. */
+function docImages(version) {
+    const dir = path.join(versionRoot(version), 'images');
+
+    if (!isDir(dir)) {
+        return [];
+    }
+
+    return fs
+        .readdirSync(dir, { recursive: true })
+        .map(String)
+        .filter((f) => IMAGE_FILE.test(f))
+        .map((f) => ({ source: path.join(dir, f), path: f.split(path.sep).join('/') }));
+}
+
 /**
  * Load every version: navigation, all pages (with prev/next), and the search
  * index.
@@ -285,7 +302,7 @@ export function loadDocs() {
             })),
         );
 
-        result.push({ version, navigation, pages, search });
+        result.push({ version, navigation, pages, search, images: docImages(version) });
     }
 
     return result;

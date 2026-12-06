@@ -13,6 +13,8 @@ import type { CalloutType } from './callout';
 import { CodeBlock } from './code-block';
 import { GenerateAppKey } from './generate-app-key';
 import { remarkCallout } from './remark-callout';
+import { remarkScreenshot } from './remark-screenshot';
+import { Screenshot } from './screenshot';
 
 const APP_KEY_SENTINEL = '[[GENERATE_APP_KEY]]';
 
@@ -46,13 +48,21 @@ function resolveHref(
         return null;
     }
 
-    // Directory of the current page, e.g. "servers/database" → ["servers"].
-    const dir = page.path.split('/').slice(0, -1);
-    const target = pathPart.replace(/\.md$/i, '').split('/');
+    const prefix =
+        page.version === defaultVersion ? '/docs' : `/docs/${page.version}`;
+    const resolved = resolvePath(page.path, pathPart.replace(/\.md$/i, ''));
 
-    const resolved: string[] = [...dir];
+    return `${prefix}/${resolved}${hash ? `#${hash}` : ''}`;
+}
 
-    for (const segment of target) {
+/**
+ * Resolve a path written relative to a doc page against that page's directory
+ * (e.g. page "servers/database" + "../images/x.webp" → "images/x.webp").
+ */
+function resolvePath(pagePath: string, target: string): string {
+    const resolved = pagePath.split('/').slice(0, -1);
+
+    for (const segment of target.split('/')) {
         if (segment === '.' || segment === '') {
             continue;
         }
@@ -65,10 +75,7 @@ function resolveHref(
         resolved.push(segment);
     }
 
-    const prefix =
-        page.version === defaultVersion ? '/docs' : `/docs/${page.version}`;
-
-    return `${prefix}/${resolved.join('/')}${hash ? `#${hash}` : ''}`;
+    return resolved.join('/');
 }
 
 function buildComponents(
@@ -212,6 +219,22 @@ function buildComponents(
         pre: ({ children, ...props }) => (
             <CodeBlock {...props}>{children}</CodeBlock>
         ),
+        // Screenshots emitted by the remark-screenshot plugin as <picture>.
+        picture: ({ node }) => {
+            const props = (node?.properties ?? {}) as Record<string, unknown>;
+            const url = (src: unknown) =>
+                `/docs/${page.version}/${resolvePath(page.path, String(src))}`;
+
+            return (
+                <Screenshot
+                    light={url(props.dataLight)}
+                    dark={url(props.dataDark)}
+                    alt={String(props.alt)}
+                    width={Number(props.width)}
+                    height={Number(props.height)}
+                />
+            );
+        },
         // Callouts emitted by the remark-callout plugin as <div data-callout="...">.
         div: ({ node, children, ...props }) => {
             const calloutType = (
@@ -249,7 +272,12 @@ function MarkdownImpl({
     return (
         <div className={cn('docs-content', className)}>
             <ReactMarkdown
-                remarkPlugins={[remarkGfm, remarkDirective, remarkCallout]}
+                remarkPlugins={[
+                    remarkGfm,
+                    remarkDirective,
+                    remarkCallout,
+                    remarkScreenshot,
+                ]}
                 rehypePlugins={[
                     rehypeSlug,
                     [rehypeHighlight, { detect: true, ignoreMissing: true }],
