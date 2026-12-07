@@ -98,7 +98,7 @@ export function buildSite() {
     // Docs.
     const docs = loadDocs();
 
-    for (const { version, navigation, pages, search } of docs) {
+    for (const { version, navigation, pages, search, images } of docs) {
         for (const { page, prev, next } of pages) {
             routes.set(page.href, {
                 component: 'docs/show',
@@ -120,6 +120,10 @@ export function buildSite() {
 
             files.set(`${page.href}.md`, { content: page.markdown, type: 'text/markdown; charset=utf-8' });
             files.set(`${page.href}/plain`, { content: page.markdown, type: 'text/markdown; charset=utf-8' });
+        }
+
+        for (const image of images) {
+            files.set(`/docs/${version}/images/${image.path}`, { source: image.source });
         }
 
         files.set(`/page-data/search/${version}.json`, {

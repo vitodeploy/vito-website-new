@@ -62,7 +62,7 @@ async function handle(req, res) {
 
     const route = routes.has(pathname) ? pathname : '/404';
     const raw = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    const template = await vite.transformIndexHtml(url.pathname, raw);
+    const template = (await vite.transformIndexHtml(url.pathname, raw)).replace('</head>', '<link rel="stylesheet" href="/src/app.css" /></head>');
     const { render } = await vite.ssrLoadModule('/src/entry-server.tsx');
     const html = await renderPage(template, route, routes.get(route), render);
 
