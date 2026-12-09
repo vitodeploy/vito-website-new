@@ -1,6 +1,10 @@
 // Site-wide settings for the static build. Values can be overridden with
 // environment variables at build time (e.g. SITE_URL=https://example.com).
 
+const docsRepository = process.env.DOCS_REPOSITORY ?? 'https://github.com/vitodeploy/vito.git';
+const docsBranch = process.env.DOCS_BRANCH ?? '4.x';
+const docsPath = process.env.DOCS_PATH ?? 'docs';
+
 export default {
     name: 'VitoDeploy',
 
@@ -9,9 +13,9 @@ export default {
 
     docs: {
         // Where `npm run docs:sync` pulls the markdown from (sparse, docs/ only).
-        repository: process.env.DOCS_REPOSITORY ?? 'https://github.com/vitodeploy/vito.git',
-        branch: process.env.DOCS_BRANCH ?? '4.x',
-        path: process.env.DOCS_PATH ?? 'docs',
+        repository: docsRepository,
+        branch: docsBranch,
+        path: docsPath,
 
         // The documented major versions, newest first. Each maps to
         // content/docs/<version>. The default version is served without a
@@ -22,8 +26,10 @@ export default {
         // Optional display labels per version (falls back to "v{version}").
         versionLabels: {},
 
-        // Base URL for "Edit this page on GitHub" links.
+        // Base URL for "Edit this page on GitHub" links. Defaults to the same
+        // repository, branch and path the docs are synced from.
         githubEditBase:
-            process.env.DOCS_GITHUB_EDIT_BASE ?? 'https://github.com/vitodeploy/vito/blob/main/docs',
+            process.env.DOCS_GITHUB_EDIT_BASE ??
+            `${docsRepository.replace(/\.git$/, '')}/blob/${docsBranch}/${docsPath}`,
     },
 };
