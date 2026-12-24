@@ -120,6 +120,11 @@ export function buildSite() {
 
             files.set(`${page.href}.md`, { content: page.markdown, type: 'text/markdown; charset=utf-8' });
             files.set(`${page.href}/plain`, { content: page.markdown, type: 'text/markdown; charset=utf-8' });
+
+            // The default version has no prefix, but the docs and the app link to /docs/<version>/<path>.
+            if (version === defaultVersion) {
+                files.set(`/docs/${version}/${page.path}.html`, { content: redirectHtml(page.href), type: 'text/html' });
+            }
         }
 
         for (const image of images) {
@@ -134,7 +139,7 @@ export function buildSite() {
         // /docs/<version> → that version's landing page.
         const landing = pages.find((p) => p.page.path === 'getting-started/introduction') ?? pages[0];
 
-        if (landing && version !== defaultVersion) {
+        if (landing) {
             files.set(`/docs/${version}.html`, { content: redirectHtml(landing.page.href), type: 'text/html' });
         }
 

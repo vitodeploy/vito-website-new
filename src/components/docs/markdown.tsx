@@ -25,6 +25,7 @@ const APP_KEY_SENTINEL = '[[GENERATE_APP_KEY]]';
  *   - `section/page.md`        → `/docs[/<version>]/section/page`
  *   - `./page.md` / `page.md`  → `/docs[/<version>]/<currentSection>/page`
  *   - `../foo.md`              → resolved against the current directory
+ *   - `/docs/<default>/page`   → `/docs/page`
  *   - `#anchor`                → left as-is (in-page)
  *   - anything with a scheme   → left as-is (external)
  */
@@ -40,6 +41,12 @@ function resolveHref(
         href.startsWith('//')
     ) {
         return null;
+    }
+
+    const defaultPrefix = `/docs/${defaultVersion}/`;
+
+    if (href.startsWith(defaultPrefix)) {
+        return `/docs/${href.slice(defaultPrefix.length)}`;
     }
 
     const [pathPart, hash] = href.split('#');
