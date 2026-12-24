@@ -1,4 +1,4 @@
-import { SiDiscord, SiGithub } from '@icons-pack/react-simple-icons';
+import { SiDiscord } from '@icons-pack/react-simple-icons';
 import { Quote } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
@@ -163,16 +163,6 @@ export function Testimonials() {
                     </p>
 
                     <div className="mt-6 flex items-center justify-center gap-3">
-                        <Button variant="outline" size="sm" asChild>
-                            <a
-                                href="https://github.com/vitodeploy/vito/discussions"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <SiGithub className="mr-2 size-4" />
-                                Discussions
-                            </a>
-                        </Button>
                         <Button variant="outline" size="sm" asChild>
                             <a
                                 href="https://discord.gg/uZeeHZZnm5"

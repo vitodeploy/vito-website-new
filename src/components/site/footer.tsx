@@ -34,11 +34,6 @@ const footerLinks = {
                 href: 'https://discord.gg/uZeeHZZnm5',
                 external: true,
             },
-            {
-                label: 'Discussions',
-                href: 'https://github.com/vitodeploy/vito/discussions',
-                external: true,
-            },
         ],
     },
     more: {
